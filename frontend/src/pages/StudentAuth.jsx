@@ -1,69 +1,113 @@
-import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { Eye, EyeOff, Mail, Lock } from "lucide-react";
+import { FcGoogle } from "react-icons/fc";
+import { FaLinkedin } from "react-icons/fa";
+import students from "../assets/students.jpg";
 
 export default function StudentAuth() {
-  const [mode, setMode] = useState('login')
-  const [form, setForm] = useState({ name: '', email: '', password: '', university: '' })
-
-  const handle = (e) => setForm({ ...form, [e.target.name]: e.target.value })
+  const [showPassword, setShowPassword] = useState(false);
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-6 py-24 relative z-10">
-      <div className="w-full max-w-md">
-        <Link to="/" className="flex items-center gap-2 mb-8 text-white/50 hover:text-white transition-colors text-sm">
-          ← Back to Home
-        </Link>
+    <div className="relative min-h-screen flex items-center justify-center p-4 overflow-hidden">
+      <img
+        src={students}
+        alt="Students Background"
+        className="absolute inset-0 w-full h-full object-cover"
+      />
+      <div className="absolute inset-0 bg-black/50 backdrop-blur-[1px]"></div>
 
-        <div className="glass-strong rounded-3xl p-8">
-          <div className="flex items-center gap-3 mb-8">
-            <div className="w-10 h-10 rounded-xl flex items-center justify-center text-xl bg-indigo-500/20">🎓</div>
-            <div>
-              <h1 className="font-display font-bold text-2xl text-white">Student Portal</h1>
-              <p className="text-white/40 text-sm">Find your dream internship</p>
+      {/* Login Card */}
+      <div className="relative z-10 w-full max-w-md h-auto bg-white/10 backdrop-blur-xl border-4 border-white/30 rounded-3xl pt-12 pb-8 px-8 flex flex-col items-center gap-6 shadow-3xl">
+        
+        <h2 className="text-3xl font-extrabold text-white text-center mt-4 mb-4">
+          Student Login
+        </h2>
+
+        <form className="flex flex-col items-center gap-4 w-full" onSubmit={(e) => e.preventDefault()}>
+          
+          {/* Username Field with Label */}
+          <div className="w-80">
+            <label className="block text-white text-sm font-medium mb-1.5 ml-1">Username</label>
+            <div className="relative">
+              <Mail size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-300" />
+              <input
+                type="email"
+                
+                className="w-full pl-11 pr-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-400 transition"
+              />
             </div>
           </div>
 
-          <div className="flex glass rounded-2xl p-1 mb-8">
-            {['login', 'signup'].map(m => (
-              <button key={m} onClick={() => setMode(m)}
-                className={`flex-1 py-2 rounded-xl font-display font-medium text-sm transition-all duration-300 ${mode === m ? 'bg-indigo-500 text-white' : 'text-white/50 hover:text-white'}`}>
-                {m === 'login' ? 'Sign In' : 'Sign Up'}
+          {/* Password Field with Label */}
+          <div className="w-80">
+            <label className="block text-white text-sm font-medium mb-1.5 ml-1">Password</label>
+            <div className="relative">
+              <Lock size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-300" />
+              <input
+                type={showPassword ? "text" : "password"}
+                
+                className="w-full pl-11 pr-12 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-400 transition"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white transition"
+              >
+                {showPassword ? <Eye size={18} /> : <EyeOff size={18} />}
               </button>
-            ))}
+            </div>
           </div>
 
-          <div className="space-y-4">
-            {mode === 'signup' && (
-              <input name="name" placeholder="Full Name" value={form.name} onChange={handle}
-                className="input-field w-full px-4 py-3 rounded-xl text-sm" />
-            )}
-            <input name="email" type="email" placeholder="University Email" value={form.email} onChange={handle}
-              className="input-field w-full px-4 py-3 rounded-xl text-sm" />
-            {mode === 'signup' && (
-              <input name="university" placeholder="University / College" value={form.university} onChange={handle}
-                className="input-field w-full px-4 py-3 rounded-xl text-sm" />
-            )}
-            <input name="password" type="password" placeholder="Password" value={form.password} onChange={handle}
-              className="input-field w-full px-4 py-3 rounded-xl text-sm" />
+          {/* Login Button */}
+          <button
+            type="submit"
+            className="w-80 py-3 mt-2 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-bold text-lg hover:brightness-110 active:scale-[0.98] transition-all"
+          >
+            LOGIN
+          </button>
+        </form>
 
-            <button className="btn-primary w-full py-3 rounded-xl font-display font-semibold text-white text-sm relative z-10">
-              {mode === 'login' ? 'Sign In to InternHub' : 'Create Student Account'}
-            </button>
-          </div>
+        {/* Social Login Divider */}
+        <div className="flex items-center gap-3 w-80">
+          <div className="flex-1 h-px bg-white/20"></div>
+          <span className="text-xs text-gray-300 uppercase tracking-widest whitespace-nowrap">
+            Or continue with
+          </span>
+          <div className="flex-1 h-px bg-white/20"></div>
+        </div>
 
-          <div className="mt-6 pt-6 border-t border-white/5">
-            <p className="text-center text-white/30 text-xs mb-4">or continue with</p>
-            <button className="w-full glass py-3 rounded-xl font-display font-medium text-white/70 text-sm hover:text-white hover:bg-white/10 transition-all duration-300">
-              🔵 Continue with Google
-            </button>
-          </div>
+        {/* Social Buttons */}
+        <div className="grid grid-cols-2 gap-4 w-80">
+          <button className="flex items-center justify-center gap-2 py-3 rounded-xl bg-white/90 hover:bg-white transition-colors">
+            <FcGoogle size={20} />
+            <span className="font-semibold text-slate-700">Google</span>
+          </button>
+          <button className="flex items-center justify-center gap-2 py-3 rounded-xl bg-white/90 hover:bg-white transition-colors">
+            <FaLinkedin size={20} className="text-[#0A66C2]" />
+            <span className="font-semibold text-slate-700">LinkedIn</span>
+          </button>
+        </div>
 
-          <p className="text-center text-white/30 text-xs mt-6">
-            Are you an organization?{' '}
-            <Link to="/org/auth" className="text-cyan-400 hover:text-cyan-300 transition-colors">Sign up here →</Link>
+        {/* Footer */}
+        <div className="text-center space-y-2 w-80">
+          <Link
+            to="/forgot-password"
+            className="text-indigo-300 hover:text-white text-sm block"
+          >
+            Forgot Password?
+          </Link>
+          <p className="text-gray-300 text-sm">
+            Don't have an account?{" "}
+            <Link
+              to="/signup"
+              className="font-semibold text-white hover:underline underline-offset-4"
+            >
+              Register Now
+            </Link>
           </p>
         </div>
       </div>
     </div>
-  )
+  );
 }
